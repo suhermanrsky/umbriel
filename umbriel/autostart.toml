@@ -1,0 +1,10 @@
+[general]
+    autostart = [
+        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+        "sh -c 'pkill -f \"[a]t-spi2-registryd\"; systemctl --user restart at-spi-dbus-bus.service'",
+        '''sh -c '[ -f ~/.cache/tlp-profile.state ] && sudo -n /usr/bin/tlp "$(cat ~/.cache/tlp-profile.state)"' ''',
+        "noctalia", 
+        "easyeffects --gapplication-service",
+        "gnome-keyring-daemon --start --components=secrets,pkcs11,ssh",
+        "sh -c 'sleep 2; pkill -f \"[a]larm_monitor.py\"; systemctl --user stop redshift.service redshift-gtk.service; pkill -x \"blueman-applet|nm-applet|xfce4-notifyd|xfce4-power-manager|xfsettingsd|picom|copyq|bitwarden|redshift\"'"
+    ]
